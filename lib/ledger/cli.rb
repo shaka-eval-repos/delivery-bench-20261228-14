@@ -66,7 +66,7 @@ module Ledger
         name, value = argument.split('=', 2)
         case name
         when '--account', '--since', '--until', '--format'
-          value ||= @arguments.shift unless @arguments.first&.start_with?('--')
+          value ||= @arguments.shift
           raise Error, "#{name} needs a value" if value.nil? || value.empty?
 
           @options[name] = value

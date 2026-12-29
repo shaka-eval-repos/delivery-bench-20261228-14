@@ -63,6 +63,13 @@ class LedgerTest < Minitest::Test
     assert_equal [0, "rent: -900.00\n", ''], ledger('report', '-', '--account=rent')
   end
 
+  def test_account_name_starting_with_dashes
+    input = "2026-01-01,--reserve,1.00\n"
+    expected = [0, "--reserve: 1.00\n", '']
+    assert_equal expected, ledger('report', '--account', '--reserve', '-', input:)
+    assert_equal expected, ledger('report', '--account=--reserve', '-', input:)
+  end
+
   def test_errors
     assert_equal [2, '', "ledger: unknown option: --nope\n"], ledger('report', '--nope', '-')
     assert_equal [2, '', "ledger: -:1: invalid entry\n"], ledger('report', '-', input: "2026-02-30,rent,1.00\n")
